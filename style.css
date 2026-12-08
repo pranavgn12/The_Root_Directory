@@ -115,7 +115,7 @@ h2 {
     margin-left: -3%;*/
     opacity: 0.2;
     position:absolute;
-    width:  min(900px,100%);
+    width:  min(1000px,100%);
     height: min(360px,100%);
     overflow:hidden;
     object-fit: cover;
