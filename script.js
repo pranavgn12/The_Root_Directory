@@ -1,8 +1,6 @@
-let cur= document.querySelector("#cur");
+let cur = document.querySelector("#cur");
 
-let i=0;
-
-
+let i = 0;
 
 let x;
 
@@ -12,93 +10,65 @@ let px;
 
 let py;
 
-
-
-
-
-
-
-
-
 function showcur() {
 
-  cur.innerText="_";
+  cur.innerText = "_";
 
-    i++;
+  i++;
 
-    setTimeout(hidecur, 500)
+  setTimeout(hidecur, 500)
 
 }
 
-
-
 function hidecur() {
 
-  cur.innerText="";
+  cur.innerText = "";
 
-    if(i<100)
+  if (i < 100)
 
     setTimeout(showcur, 500)
 
 }
 
-
-
-
-
 showcur();
-
-
-
-
-
-
-
-document.addEventListener('mousemove',(e)=>{
-
-       if(window.innerWidth > window.innerHeight){
-
-      x =window.innerWidth/parseInt(1/0.15) * parseInt(e.pageX/ (window.innerWidth/parseInt(1/0.15)));
-
-      y= window.innerHeight/parseInt(1/0.20) * parseInt(e.pageY/ (window.innerHeight/parseInt(1/0.20)));
-
-       }
-
-       else{
-
-      x =window.innerWidth/parseInt(1/0.28) * parseInt(e.pageX/ (window.innerWidth/parseInt(1/0.28)));
-
-      y= window.innerHeight/parseInt(1/0.15) * parseInt(e.pageY/ (window.innerHeight/parseInt(1/0.15)));        
-
-       }
-
-})
-
-
-
-
 
 document.addEventListener('mousemove', (e) => {
 
-      if(x!=px || y!=py){
+  if (window.innerWidth > window.innerHeight) {
 
-      const rect = document.createElement('div');
+    x = window.innerWidth / parseInt(1 / 0.15) * parseInt(e.pageX / (window.innerWidth / parseInt(1 / 0.15)));
 
-      rect.classList.add('trail');
+    y = window.innerHeight / parseInt(1 / 0.20) * parseInt(e.pageY / (window.innerHeight / parseInt(1 / 0.20)));
 
-      rect.style.left = `${x}px`;
+  } else {
 
-      rect.style.top = `${y}px`;
+    x = window.innerWidth / parseInt(1 / 0.28) * parseInt(e.pageX / (window.innerWidth / parseInt(1 / 0.28)));
 
-      if(window.innerWidth > window.innerHeight){
+    y = window.innerHeight / parseInt(1 / 0.15) * parseInt(e.pageY / (window.innerHeight / parseInt(1 / 0.15)));
+
+  }
+
+})
+
+document.addEventListener('mousemove', (e) => {
+
+  if (x != px || y != py) {
+
+    const rect = document.createElement('div');
+
+    rect.classList.add('trail');
+
+    rect.style.left = `${x}px`;
+
+    rect.style.top = `${y}px`;
+
+    if (window.innerWidth > window.innerHeight) {
 
       rect.style.width = `15%`;
 
       rect.style.height = `17%`;
 
-      }
-
-      else{
+    } else {
 
       rect.style.width = `25%`;
 
@@ -106,34 +76,30 @@ document.addEventListener('mousemove', (e) => {
 
     }
 
-      rect.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 90%)`;
+    rect.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 90%)`;
 
-      px=x;
+    px = x;
 
-      py=y;
+    py = y;
 
-      document.body.appendChild(rect);
+    document.body.appendChild(rect);
 
-      //while(x==px && y==py);
+    //while(x==px && y==py);
 
-       requestAnimationFrame(() => rect.style.opacity = '0');
+    requestAnimationFrame(() => rect.style.opacity = '0');
 
-      setTimeout(() => rect.remove(), 2000);
+    setTimeout(() => rect.remove(), 2000);
 
-      }
+  }
 
-      // trigger fade out
+  // trigger fade out
 
-      /*while((window.innerWidth/parseInt(1/0.15) * parseInt(ei.pageX/ (window.innerWidth/parseInt(1/0.15))))==x  || window.innerHeight/parseInt(1/0.10) * parseInt(ei.pageY/ (window.innerHeight/parseInt(1/0.10)))== y ){
+  /*while((window.innerWidth/parseInt(1/0.15) * parseInt(ei.pageX/ (window.innerWidth/parseInt(1/0.15))))==x  || window.innerHeight/parseInt(1/0.10) * parseInt(ei.pageY/ (window.innerHeight/parseInt(1/0.10)))== y ){
 
 
 
-      }*/
+  }*/
 
-     
-
-      // remove element after fade
-
-     
+  // remove element after fade
 
 });
